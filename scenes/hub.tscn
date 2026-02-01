@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://oug4ggx17ksg"]
+
+[ext_resource type="PackedScene" uid="uid://dsjm0co22va3w" path="res://scenes/upgrade_card_ui.tscn" id="1_7wvbm"]
+[ext_resource type="Script" uid="uid://c6clrqqqny4kr" path="res://scenes/Hub.cs" id="1_bfqb0"]
+[ext_resource type="PackedScene" uid="uid://dmt22ufxtfkro" path="res://scenes/skulls_ui.tscn" id="1_d1od2"]
+[ext_resource type="Script" uid="uid://c2ouq5kqufu8e" path="res://components/StartButton.cs" id="1_qssp3"]
+[ext_resource type="Script" uid="uid://dmnfak688e7e7" path="res://scenes/CurrentSkullsUI.cs" id="1_w6xti"]
+
+[node name="Hub" type="Control" unique_id=643696530]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bfqb0")
+
+[node name="HSplitContainer" type="HSplitContainer" parent="." unique_id=1400278327]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+dragging_enabled = false
+dragger_visibility = 2
+
+[node name="Control" type="PanelContainer" parent="HSplitContainer" unique_id=897612119]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ColorRect" type="ColorRect" parent="HSplitContainer/Control" unique_id=1723519184]
+layout_mode = 2
+color = Color(0.35, 0.35, 0.35, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="HSplitContainer/Control" unique_id=133892816]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="GridContainer" type="GridContainer" parent="HSplitContainer/Control/MarginContainer" unique_id=880222462]
+layout_mode = 2
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 4
+
+[node name="UpgradeCardUI" parent="HSplitContainer/Control/MarginContainer/GridContainer" unique_id=1717122464 instance=ExtResource("1_7wvbm")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="UpgradeCardUI2" parent="HSplitContainer/Control/MarginContainer/GridContainer" unique_id=289795819 instance=ExtResource("1_7wvbm")]
+layout_mode = 2
+size_flags_horizontal = 3
+UpgradeType = 1
+
+[node name="UpgradeCardUI3" parent="HSplitContainer/Control/MarginContainer/GridContainer" unique_id=1245776798 instance=ExtResource("1_7wvbm")]
+layout_mode = 2
+size_flags_horizontal = 3
+UpgradeType = 2
+
+[node name="UpgradeCardUI4" parent="HSplitContainer/Control/MarginContainer/GridContainer" unique_id=1607888931 instance=ExtResource("1_7wvbm")]
+layout_mode = 2
+size_flags_horizontal = 3
+UpgradeType = 3
+
+[node name="UpgradeCardUI5" parent="HSplitContainer/Control/MarginContainer/GridContainer" unique_id=269725400 instance=ExtResource("1_7wvbm")]
+layout_mode = 2
+UpgradeType = 4
+
+[node name="SidePanel" type="PanelContainer" parent="HSplitContainer" unique_id=1164349665]
+layout_mode = 2
+
+[node name="ColorRect" type="ColorRect" parent="HSplitContainer/SidePanel" unique_id=1441058956]
+layout_mode = 2
+color = Color(0.61, 0.2196, 0.2196, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="HSplitContainer/SidePanel" unique_id=849389417]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="BoxContainer" parent="HSplitContainer/SidePanel/MarginContainer" unique_id=1049983367]
+layout_mode = 2
+vertical = true
+
+[node name="CurrentSkullsUI" type="BoxContainer" parent="HSplitContainer/SidePanel/MarginContainer/VBoxContainer" unique_id=1488531685]
+layout_mode = 2
+script = ExtResource("1_w6xti")
+
+[node name="SkullsUI" parent="HSplitContainer/SidePanel/MarginContainer/VBoxContainer/CurrentSkullsUI" unique_id=739145619 instance=ExtResource("1_d1od2")]
+layout_mode = 2
+
+[node name="Control" type="Control" parent="HSplitContainer/SidePanel/MarginContainer/VBoxContainer" unique_id=1258935075]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StartButton" type="Button" parent="HSplitContainer/SidePanel/MarginContainer/VBoxContainer" unique_id=1116273112]
+layout_mode = 2
+text = "Start"
+script = ExtResource("1_qssp3")
+metadata/_custom_type_script = "uid://c2ouq5kqufu8e"

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dayuoj4adskgo"]
+
+[ext_resource type="Script" uid="uid://cjd55c0ecphd3" path="res://components/GlobalState.cs" id="1_nvx4l"]
+
+[node name="GlobalState" type="Node" unique_id=405958835]
+script = ExtResource("1_nvx4l")

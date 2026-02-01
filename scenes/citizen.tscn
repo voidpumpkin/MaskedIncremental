@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://bx8h2yiyc3e50"]
+
+[ext_resource type="Script" uid="uid://tu3ecyc7yk23" path="res://components/Citizen.cs" id="1_ae6px"]
+[ext_resource type="Texture2D" uid="uid://vqk7nheo6uuh" path="res://images/citizen.png" id="1_fhwll"]
+[ext_resource type="Script" uid="uid://djvgnhf7b3b2e" path="res://components/HealthComponent.cs" id="2_qwa8l"]
+[ext_resource type="AudioStream" uid="uid://dnuynbkaq710u" path="res://sounds/cartoon-scream-1-6835.mp3" id="4_dxyr4"]
+[ext_resource type="AudioStream" uid="uid://pkm2xne5a3u1" path="res://sounds/male-death-sound-128357.mp3" id="5_0c1wn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fhwll"]
+height = 28.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ae6px"]
+size = Vector2(34, 32)
+
+[sub_resource type="Animation" id="Animation_ae6px"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_dxyr4"]
+resource_name = "walk"
+length = 0.8
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.6, 0.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.17453292519943295, 0.17453292519943295, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0c1wn"]
+_data = {
+&"RESET": SubResource("Animation_ae6px"),
+&"walk": SubResource("Animation_dxyr4")
+}
+
+[node name="Citizen" type="CharacterBody2D" unique_id=328648937]
+collision_layer = 8
+script = ExtResource("1_ae6px")
+metadata/_custom_type_script = "uid://tu3ecyc7yk23"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1921372458]
+texture = ExtResource("1_fhwll")
+offset = Vector2(0, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1714428738]
+position = Vector2(0, -14)
+shape = SubResource("CapsuleShape2D_fhwll")
+
+[node name="HealthComponent" type="Area2D" parent="." unique_id=762834234]
+collision_layer = 8
+collision_mask = 4
+script = ExtResource("2_qwa8l")
+metadata/_custom_type_script = "uid://djvgnhf7b3b2e"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HealthComponent" unique_id=1717151448]
+position = Vector2(0, -15)
+shape = SubResource("RectangleShape2D_ae6px")
+debug_color = Color(0, 0.7, 0.034999967, 0.41960785)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1596565028]
+libraries/ = SubResource("AnimationLibrary_0c1wn")
+
+[node name="DeathAudio" type="AudioStreamPlayer2D" parent="." unique_id=1220760002]
+stream = ExtResource("5_0c1wn")
+volume_db = 12.0
+pitch_scale = 0.2
+max_polyphony = 2
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1848362292]
+stream = ExtResource("4_dxyr4")
+volume_db = 12.0
+max_polyphony = 2

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dmt22ufxtfkro"]
+
+[ext_resource type="Script" uid="uid://dm4jh3nky4lr2" path="res://scenes/SkullsUI.cs" id="1_ugfwo"]
+[ext_resource type="Texture2D" uid="uid://bbyfskqehkfjh" path="res://images/skull.png" id="1_uin2w"]
+
+[node name="SkullsUI" type="MarginContainer" unique_id=126588381]
+theme_override_constants/margin_left = 10
+script = ExtResource("1_ugfwo")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1935544627]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=711024958]
+layout_mode = 2
+text = "0"
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=2013361494]
+layout_mode = 2
+texture = ExtResource("1_uin2w")

@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://p60e12j5n8pu"]
+
+[ext_resource type="Script" uid="uid://sbvxa4l3vqvj" path="res://scenes/TimeProgressBar.cs" id="1_sy3j7"]
+[ext_resource type="Texture2D" uid="uid://dtfm26cdjqtai" path="res://images/moon.png" id="2_g34k8"]
+[ext_resource type="Texture2D" uid="uid://dw13y4rteqi5d" path="res://images/sun.png" id="3_fxh4k"]
+
+[node name="TimeProgressBar" type="HBoxContainer" unique_id=956996756]
+offset_left = -436.0
+offset_top = -248.0
+offset_right = -237.0
+offset_bottom = -208.0
+script = ExtResource("1_sy3j7")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1661077945]
+layout_mode = 2
+texture = ExtResource("2_g34k8")
+expand_mode = 3
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1552933312]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+show_percentage = false
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=1594722611]
+layout_mode = 2
+texture = ExtResource("3_fxh4k")
+expand_mode = 3
+
+[node name="Timer" type="Timer" parent="." unique_id=1765662452]
+wait_time = 5.0
+one_shot = true
+autostart = true

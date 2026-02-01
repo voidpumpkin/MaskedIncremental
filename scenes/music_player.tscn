@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bkiuoqyirnygd"]
+
+[ext_resource type="AudioStream" uid="uid://cnbo7kw0chvoc" path="res://sounds/metal-dark-matter-111451.mp3" id="1_ql6qh"]
+[ext_resource type="Script" uid="uid://chq6vm0eodmof" path="res://scenes/MusicPlayer.cs" id="2_l7xiw"]
+
+[node name="MusicPlayer" type="AudioStreamPlayer2D" unique_id=45139708]
+stream = ExtResource("1_ql6qh")
+script = ExtResource("2_l7xiw")

@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://bvvguvoygcr5b"]
+
+[ext_resource type="Script" uid="uid://f5u5tals3yy8" path="res://scenes/SplashScreen.cs" id="1_1ti7v"]
+[ext_resource type="Texture2D" uid="uid://byc8kajeisi2y" path="res://images/maskon_animation/maskon_animation1.png" id="1_yyelg"]
+[ext_resource type="Texture2D" uid="uid://cokgxwj4t8lu7" path="res://images/maskon_animation/maskon_animation2.png" id="2_1ti7v"]
+[ext_resource type="Texture2D" uid="uid://cm5ksmxul06ba" path="res://images/maskon_animation/maskon_animation3.png" id="3_os25f"]
+[ext_resource type="Texture2D" uid="uid://6vbc16e86yu2" path="res://images/maskon_animation/maskon_animation4.png" id="4_h2km5"]
+[ext_resource type="Texture2D" uid="uid://dqhibrb8lsm2h" path="res://images/maskon_animation/maskon_animation5.png" id="5_1s34f"]
+[ext_resource type="Texture2D" uid="uid://rldxu6p05vrb" path="res://images/maskon_animation/maskon_animation6.png" id="6_pxhxe"]
+[ext_resource type="Texture2D" uid="uid://blxoi72uy8d1m" path="res://images/maskon_animation/maskon_animation7.png" id="7_crsb1"]
+[ext_resource type="Texture2D" uid="uid://s8sowr0ekh36" path="res://images/maskon_animation/maskon_animation8.png" id="8_ytlfj"]
+[ext_resource type="Texture2D" uid="uid://cur4vcg4k1xv4" path="res://images/maskon_animation/maskon_animation9.png" id="9_dsnku"]
+[ext_resource type="Texture2D" uid="uid://yne3ad6wvrph" path="res://images/maskon_animation/maskon_animation10.png" id="10_2rdbq"]
+[ext_resource type="Texture2D" uid="uid://doq2bn32ti1tu" path="res://images/maskon_animation/maskon_animation11.png" id="11_n0ccm"]
+[ext_resource type="Texture2D" uid="uid://mmo6v51340ld" path="res://images/maskon_animation/maskon_animation12.png" id="12_q81h6"]
+[ext_resource type="Texture2D" uid="uid://b8aocbtpjayn5" path="res://images/maskon_animation/maskon_animation13.png" id="13_7l533"]
+[ext_resource type="Texture2D" uid="uid://bnvdw0fsqphy4" path="res://images/maskon_animation/maskon_animation14.png" id="14_fgei5"]
+[ext_resource type="Texture2D" uid="uid://dxajqcjcscrn4" path="res://images/maskon_animation/maskon_animation15.png" id="15_eky3w"]
+[ext_resource type="Texture2D" uid="uid://ctgtsrsmdspx2" path="res://images/maskon_animation/maskon_animation16.png" id="16_njsl1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7brab"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_yyelg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_1ti7v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_os25f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_h2km5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1s34f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_pxhxe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_crsb1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ytlfj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_dsnku")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_2rdbq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_n0ccm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_q81h6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_7l533")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_fgei5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_eky3w")
+}, {
+"duration": 9999.0,
+"texture": ExtResource("16_njsl1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="SplashScreen" type="Node2D" unique_id=1862097285]
+script = ExtResource("1_1ti7v")
+
+[node name="SplashScreen" type="AnimatedSprite2D" parent="." unique_id=1832146957]
+position = Vector2(479.8889, 270.5)
+scale = Vector2(0.5009259, 0.5009259)
+sprite_frames = SubResource("SpriteFrames_7brab")
+autoplay = "default"
+frame_progress = 0.27109432
+speed_scale = 2.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1164772743]
+wait_time = 2.3
+one_shot = true
+autostart = true
